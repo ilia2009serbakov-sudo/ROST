@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="description" content="Студия детского развития «РОСТ» в Бокино. Узнайте о занятиях по телефону или ВКонтакте.">
+  <title>РОСТ — студия детского развития в Бокино</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F5F1E8;
+      --paper-light: #FBF9F4;
+      --green: #29483B;
+      --green-hover: #365B4A;
+      --terracotta: #C8795B;
+      --sage: #D8DDC9;
+      --sand: #E8DFC9;
+      --ink: #393B34;
+      --muted: #77786E;
+      --line: rgba(41,72,59,.18);
+      --serif: "Lora", Georgia, serif;
+      --sans: "Manrope", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 3px solid var(--terracotta); outline-offset: 4px; }
+    .site-shell {
+      min-height: 100vh;
+      min-height: 100svh;
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+    .container { width: min(1240px, calc(100% - 88px)); margin-inline: auto; }
+
+    .header {
+      min-height: 94px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      flex: 0 0 auto;
+    }
+    .brand-mark {
+      width: 43px;
+      height: 43px;
+      border: 1.5px solid var(--green);
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: var(--green);
+      font: 600 21px/1 var(--serif);
+      letter-spacing: -.08em;
+    }
+    .brand-name {
+      display: block;
+      color: var(--green);
+      font: 700 25px/.95 var(--sans);
+      letter-spacing: .13em;
+    }
+    .brand-caption {
+      display: block;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+    }
+    .header-link {
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color .2s ease;
+    }
+    .header-link:hover { color: var(--terracotta); }
+    .header-phone {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .header-phone span {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+      text-align: right;
+    }
+    .menu-toggle, .mobile-menu { display: none; }
+
+    main { flex: 1; display: flex; align-items: center; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+      align-items: center;
+      gap: clamp(42px, 6vw, 86px);
+      padding-block: clamp(58px, 7.5vw, 104px) clamp(62px, 8vw, 112px);
+    }
+    .hero-copy { position: relative; z-index: 1; padding-block: 8px; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 27px;
+      color: var(--terracotta);
+      font-size: 11px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 29px;
+      height: 1px;
+      background: currentColor;
+    }
+    h1 {
+      max-width: 650px;
+      margin: 0;
+      color: var(--green);
+      font: 600 clamp(49px, 5.2vw, 70px)/1.12 var(--serif);
+      letter-spacing: -.045em;
+    }
+    h1 span { display: block; color: var(--terracotta); font-style: italic; }
+    .hero-description {
+      max-width: 430px;
+      margin: 25px 0 0;
+      color: #5D5E55;
+      font-size: 17px;
+      line-height: 1.75;
+      font-weight: 500;
+    }
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 23px;
+      margin-top: 34px;
+    }
+    .primary-cta {
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 23px;
+      padding: 0 25px;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      transition: background .2s ease;
+    }
+    .primary-cta:hover { background: var(--green-hover); }
+    .primary-cta .arrow { font-size: 18px; font-weight: 400; line-height: 1; }
+    .phone-link {
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .phone-link small {
+      display: block;
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 500;
+    }
+    .address-line {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 31px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .address-line svg { flex: 0 0 auto; margin-top: 1px; color: var(--terracotta); }
+
+    .visual-wrap { position: relative; min-width: 0; }
+    .photo-placeholder {
+      position: relative;
+      min-height: 520px;
+      aspect-ratio:  .92 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(216,221,201,.95), rgba(232,223,201,.95));
+      border-radius: 46% 46% 8px 8px / 34% 34% 8px 8px;
+      isolation: isolate;
+    }
+    .photo-placeholder::before,
+    .photo-placeholder::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(41,72,59,.22);
+      border-radius: 50%;
+      z-index: -1;
+    }
+    .photo-placeholder::before {
+      width: 72%;
+      aspect-ratio: 1;
+      top: 12%;
+      left: 14%;
+    }
+    .photo-placeholder::after {
+      width: 54%;
+      aspect-ratio: 1;
+      top: 21%;
+      left: 23%;
+      border-color: rgba(200,121,91,.38);
+    }
+    .placeholder-inner {
+      width: min(74%, 350px);
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--green);
+    }
+    .camera-icon {
+      width: 42px;
+      height: 42px;
+      margin: 0 auto 19px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(41,72,59,.35);
+      border-radius: 50%;
+    }
+    .photo-kicker {
+      margin: 0 0 11px;
+      color: var(--terracotta);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .photo-title {
+      margin: 0;
+      font: 500 clamp(23px, 2.4vw, 31px)/1.3 var(--serif);
+      letter-spacing: -.025em;
+    }
+    .photo-note {
+      max-width: 260px;
+      margin: 13px auto 0;
+      color: rgba(41,72,59,.76);
+      font-size: 11px;
+      line-height: 1.65;
+    }
+    .visual-caption {
+      position: absolute;
+      right: -17px;
+      bottom: 34px;
+      writing-mode: vertical-rl;
+      color: var(--green);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    .growth-line {
+      position: absolute;
+      width: 95px;
+      height: 118px;
+      left: -39px;
+      bottom: 23px;
+      color: var(--terracotta);
+      pointer-events: none;
+    }
+    .growth-line svg { width: 100%; height: 100%; overflow: visible; }
+
+    .bottom-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0 23px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .06em;
+    }
+    .bottom-note strong { color: var(--green); font-weight: 700; }
+    .bottom-vk { color: var(--green); font-weight: 800; }
+
+    @media (max-width: 1000px) {
+      .container { width: min(100% - 56px, 820px); }
+      .header { min-height: 82px; }
+      .header-right { gap: 18px; }
+      .header-link { font-size: 12px; }
+      .hero { gap: 35px; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); }
+      h1 { font-size: clamp(43px, 5.5vw, 58px); }
+      .photo-placeholder { min-height: 430px; }
+      .visual-caption { right: -12px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: calc(100% - 40px); }
+      .header { min-height: 76px; gap: 12px; }
+      .brand { gap: 9px; }
+      .brand-mark { width: 37px; height: 37px; font-size: 18px; }
+      .brand-name { font-size: 21px; }
+      .brand-caption { font-size: 8px; }
+      .header-right { gap: 12px; }
+      .header-link { display: none; }
+      .header-phone { font-size: 12px; }
+      .menu-toggle {
+        width: 38px; height: 38px; padding: 10px 8px;
+        display: flex; flex-direction: column; justify-content: center;
+        gap: 6px; border: 1px solid var(--line); border-radius: 50%;
+        background: transparent; color: var(--green); cursor: pointer;
+      }
+      .menu-toggle span { display: block; width: 20px; height: 1.5px; background: currentColor; }
+      .mobile-menu {
+        position: absolute; z-index: 5; top: 67px; right: 17px;
+        min-width: 205px; padding: 8px 16px;
+        display: flex; flex-direction: column; gap: 0;
+        background: var(--paper-light); border: 1px solid var(--line);
+        box-shadow: 0 12px 30px rgba(41,72,59,.10);
+      }
+      .mobile-menu[hidden] { display: none; }
+      .mobile-menu a { padding: 12px 0; color: var(--green); font-size: 12px; font-weight: 700; }
+      .mobile-menu a + a { border-top: 1px solid var(--line); }
+      .header-phone span { font-size: 9px; }
+      main { display: block; }
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 38px;
+        padding-block: 48px 45px;
+      }
+      .eyebrow { margin-bottom: 20px; font-size: 9px; letter-spacing: .13em; }
+      h1 { max-width: 540px; font-size: clamp(40px, 9.5vw, 56px); line-height: 1.12; }
+      .hero-description { max-width: 480px; margin-top: 19px; font-size: 15px; line-height: 1.7; }
+      .hero-actions { gap: 19px; margin-top: 26px; }
+      .primary-cta { min-height: 54px; padding-inline: 21px; font-size: 12px; }
+      .phone-link { font-size: 13px; }
+      .address-line { margin-top: 23px; font-size: 11px; }
+      .photo-placeholder {
+        min-height: 0;
+        width: calc(100% - 10px);
+        margin-inline: auto;
+        aspect-ratio: 1.08 / 1;
+        border-radius: 42% 42% 7px 7px / 29% 29% 7px 7px;
+      }
+      .placeholder-inner { width: min(76%, 340px); }
+      .photo-title { font-size: clamp(22px, 6vw, 29px); }
+      .visual-caption { right: -13px; bottom: 24px; font-size: 8px; }
+      .growth-line { width: 69px; height: 90px; left: -19px; bottom: 12px; }
+      .bottom-note { align-items: flex-start; flex-direction: column; gap: 7px; padding-block: 15px 19px; font-size: 9px; }
+    }
+    @media (max-width: 390px) {
+      .container { width: calc(100% - 34px); }
+      .header-phone { font-size: 11px; }
+      .brand-name { font-size: 19px; }
+      h1 { font-size: 39px; }
+      .hero-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
+      .primary-cta { width: 100%; }
+      .photo-placeholder { aspect-ratio: .98 / 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="header container">
+      <a class="brand" href="#top" aria-label="РОСТ — начало страницы">
+        <span class="brand-mark" aria-hidden="true">Р</span>
+        <span>
+          <span class="brand-name">РОСТ</span>
+          <span class="brand-caption">Студия детского развития</span>
+        </span>
+      </a>
+
+      <nav class="header-right" aria-label="Контакты">
+        <a class="header-link" href="https://vk.ru/club229588802" target="_blank" rel="noopener noreferrer">ВКонтакте ↗</a>
+        <a class="header-phone" href="tel:+79202301315">
+          +7 (920) 230-13-15
+          <span>Связаться со студией</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">
+          <span></span><span></span>
+        </button>
+      </nav>
+      <div class="mobile-menu" id="mobile-menu" hidden>
+        <a href="https://vk.ru/club229588802" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте ↗</a>
+        <a href="tel:+79202301315">Позвонить в студию</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Студия детского развития · Бокино</p>
+          <h1 id="hero-title">Расти. Пробовать. <span>Открывать новое.</span></h1>
+          <p class="hero-description">Пространство для развития детей.</p>
+
+          <div class="hero-actions">
+            <a class="primary-cta" href="https://vk.ru/club229588802" target="_blank" rel="noopener noreferrer">
+              Узнать о занятиях <span class="arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="phone-link" href="tel:+79202301315">
+              +7 (920) 230-13-15
+              <small>Позвонить в студию</small>
+            </a>
+          </div>
+
+          <p class="address-line">
+            <svg width="15" height="17" viewBox="0 0 15 17" fill="none" aria-hidden="true">
+              <path d="M7.5 15.2s5.3-5.2 5.3-9A5.3 5.3 0 0 0 2.2 6.2c0 3.8 5.3 9 5.3 9Z" stroke="currentColor" stroke-width="1.3"/>
+              <circle cx="7.5" cy="6.1" r="1.7" stroke="currentColor" stroke-width="1.3"/>
+            </svg>
+            Дорожный переулок, 38А · Бокино
+          </p>
+        </div>
+
+        <div class="visual-wrap">
+          <div class="photo-placeholder" role="img" aria-label="Временная область для фотографии реального занятия в студии детского развития РОСТ">
+            <div class="placeholder-inner">
+              <span class="camera-icon" aria-hidden="true">
+                <svg width="19" height="17" viewBox="0 0 19 17" fill="none">
+                  <rect x="1.2" y="3.3" width="16.6" height="12.2" rx="1.7" stroke="currentColor" stroke-width="1.2"/>
+                  <path d="m5.4 3.3 1-1.7h6.2l1 1.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                  <circle cx="9.5" cy="9.3" r="3" stroke="currentColor" stroke-width="1.2"/>
+                </svg>
+              </span>
+              <p class="photo-kicker">Фотография студии</p>
+              <p class="photo-title">Здесь будет настоящее занятие</p>
+              <p class="photo-note">Лучше всего подойдёт живой кадр ребёнка и педагога во время совместной работы.</p>
+            </div>
+          </div>
+          <div class="growth-line" aria-hidden="true">
+            <svg viewBox="0 0 95 118" fill="none">
+              <path d="M11 108C22 89 31 76 48 61C61 49 73 32 79 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M45 64C27 61 19 49 20 35C34 36 45 45 45 64Z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M57 47C56 30 65 19 81 15C82 30 73 43 57 47Z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <span class="visual-caption">Каждый шаг имеет значение</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bottom-note container">
+      <span><strong>РОСТ</strong> · Студия детского развития · Бокино</span>
+      <a class="bottom-vk" href="https://vk.ru/club229588802" target="_blank" rel="noopener noreferrer">Сообщество ВКонтакте ↗</a>
+    </footer>
+  </div>
+  <script>
+    (() => {
+      const toggle = document.querySelector(".menu-toggle");
+      const menu = document.querySelector("#mobile-menu");
+      if (!toggle || !menu) return;
+
+      const closeMenu = () => {
+        menu.hidden = true;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.setAttribute("aria-label", "Открыть меню");
+      };
+
+      toggle.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        menu.hidden = isOpen;
+        toggle.setAttribute("aria-expanded", String(!isOpen));
+        toggle.setAttribute("aria-label", isOpen ? "Открыть меню" : "Закрыть меню");
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
+      });
+      document.addEventListener("click", (event) => {
+        if (!menu.contains(event.target) && !toggle.contains(event.target)) closeMenu();
+      });
+    })();
+  </script>
+</body>
+</html>
